@@ -31,7 +31,6 @@ class AuthController extends Controller
         ], 201);
     }
 
-    // funcion nos permite iniciar sesion y obtener un token de autenticacion
 
     public function login(Request $request): JsonResponse
     {

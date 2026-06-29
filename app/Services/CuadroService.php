@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Cuadro;
+
+class CuadroService
+{
+
+    public function store(array $data , int $adminId ): Cuadro
+    {
+        $cuadro = Cuadro::create(array_merge($data , ['admin_id' => $adminId]));
+
+        $cuadro->load('admin');
+
+        return $cuadro;
+    }
+
+    public function index(int $adminId)
+    {
+        return Cuadro::where('admin_id', $adminId)
+                     ->with('admin')
+                     ->latest()
+                     ->get();
+    }
+
+
+    public function show(int $id, int $adminId): ?Cuadro
+    {
+        return Cuadro::where('id', $id)
+                     ->where('admin_id', $adminId)
+                     ->with('admin')
+                     ->first();
+    }
+
+
+
+
+}
