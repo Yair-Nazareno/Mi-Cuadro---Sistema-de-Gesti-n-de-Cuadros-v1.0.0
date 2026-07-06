@@ -22,4 +22,6 @@ Route::middleware('auth:api')->group(function () {
     Route::get('cuadros',      [CuadroController::class, 'index']);
     Route::post('cuadros',     [CuadroController::class, 'store']);
     Route::get('cuadros/{id}', [CuadroController::class, 'show']);
+    Route::patch('cuadros/{id}', [CuadroController::class, 'update']);
+    Route::delete('cuadros/{id}',  [CuadroController::class, 'destroy']);
 });

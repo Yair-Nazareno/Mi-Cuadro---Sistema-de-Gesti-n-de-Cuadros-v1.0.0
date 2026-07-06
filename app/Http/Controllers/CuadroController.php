@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\StoreCuadroRequest;
+use App\Http\Requests\UpdateCuadroRequest;
 use Illuminate\Http\Request;
 use App\Http\Resources\CuadroResource;
 use App\Services\CuadroService;
@@ -54,6 +55,35 @@ class CuadroController extends Controller
         return response()->json([
             'data' => new CuadroResource($cuadro),
         ]);
+    }
 
-}
+    public function update(UpdateCuadroRequest $request, int $id): JsonResponse
+    {
+        $cuadro = $this->cuadroService->update($id, $request->validated(), Auth::id());
+
+        if (!$cuadro) {
+            return response()->json([
+                'message' => 'Cuadro no encontrado.',
+            ], 404);
+        }
+
+        return response()->json([
+            'data' => new CuadroResource($cuadro),
+        ]);
+    }
+
+    public function destroy(int $id): JsonResponse
+    {
+        $deleted = $this->cuadroService->destroy($id, Auth::id());
+
+        if (!$deleted) {
+            return response()->json([
+                'message' => 'Cuadro no encontrado.',
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Cuadro eliminado correctamente.',
+        ]);
+    }
 }

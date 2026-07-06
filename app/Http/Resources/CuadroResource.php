@@ -22,9 +22,7 @@ class CuadroResource extends JsonResource
             'frecuencia'           => $this->frecuencia,
             'estado'               => $this->estado,
 
-            // En lugar de mandar solo el admin_id (un número frío),
-            // mandamos un objeto con los datos del admin
-            // Esto solo funciona si el controlador carga la relación con eager loading
+
             'admin'                => [
                 'id'     => $this->admin->id,
                 'name'   => $this->admin->name,
